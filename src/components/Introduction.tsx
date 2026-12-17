@@ -1,8 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faCloudArrowDown } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faCloudArrowDown, faEye } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 import ContactModal from "./ContactModal";
-import toast from "react-hot-toast";
 import { CONTACT_FORM_ENABLED } from "../config/api";
 
 const heroImageProps = {
@@ -13,9 +12,11 @@ const heroImageProps = {
   decoding: "async",
 } as const;
 
+const CV_FILENAME = "Keanu_Dwight_CV.pdf";
+const CV_URL = `/${CV_FILENAME}`;
+
 function Introduction() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
 
   const openContactModal = () => {
     setIsContactModalOpen(true);
@@ -23,47 +24,6 @@ function Introduction() {
 
   const closeContactModal = () => {
     setIsContactModalOpen(false);
-  };
-
-  const handleDownloadCV = async () => {
-    if (isDownloading) return;
-
-    setIsDownloading(true);
-
-    // Loading Toast
-    const downloadToast = toast.loading("Downloading CV... Please wait.", {
-      duration: 0,
-    });
-
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      // Path to CV in public folder
-      const cvUrl = "/Keanu_Dwight_CV.pdf";
-      const fileName = "Keanu_Dwight_CV.pdf";
-
-      const link = document.createElement("a");
-      link.href = cvUrl;
-      link.download = fileName;
-      link.target = "_blank";
-
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      toast.success("Download successful! Check your downloads folder.", {
-        id: downloadToast,
-        duration: 4000,
-      });
-    } catch (error) {
-      console.error("Download Failed: ", error);
-      toast.error("Download failed. Please try again.", {
-        id: downloadToast,
-        duration: 4000,
-      });
-    } finally {
-      setIsDownloading(false);
-    }
   };
 
   return (
@@ -97,7 +57,7 @@ function Introduction() {
               </p>
               <p className="quote">I like my coffee, like how I like my IDE, Dark.</p>
             </div>
-            <div className="flex gap-4 mt-4">
+            <div className="flex flex-wrap gap-4 mt-4">
               {CONTACT_FORM_ENABLED && (
                 <div>
                   <button className="email-btn" onClick={openContactModal}>
@@ -107,17 +67,25 @@ function Introduction() {
                 </div>
               )}
               <div>
-                <button
+                <a
+                  href={CV_URL}
+                  download={CV_FILENAME}
                   className="download-cv-btn"
-                  onClick={handleDownloadCV}
-                  disabled={isDownloading}
                 >
-                  <FontAwesomeIcon
-                    icon={faCloudArrowDown}
-                    className={isDownloading ? "animate-bounce" : ""}
-                  />
-                  {isDownloading ? "Preparing..." : "Download CV"}
-                </button>
+                  <FontAwesomeIcon icon={faCloudArrowDown} />
+                  Download CV
+                </a>
+              </div>
+              <div>
+                <a
+                  href={CV_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="view-cv-btn"
+                >
+                  <FontAwesomeIcon icon={faEye} />
+                  View CV
+                </a>
               </div>
             </div>
           </div>
