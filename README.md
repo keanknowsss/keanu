@@ -15,7 +15,7 @@ Feel free to explore the code, check out the live site, and connect with me thro
 - **Frontend:** HTML, CSS (Tailwind), Typescript / React.js  
 - **Build Tool:** Vite  
 - **Version Control:** Git & GitHub  
-- **Deployment:** Github Actions & Hostinger
+- **Deployment:** Vercel
 
 ---
 
