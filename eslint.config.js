@@ -13,7 +13,7 @@ export default defineConfig([
       js.configs.recommended,
       tseslint.configs.recommended,
       reactHooks.configs['recommended-latest'],
-      ,
+      reactRefresh.configs.vite,
     ],
     rules: {
       semi: ['error', 'always'],
