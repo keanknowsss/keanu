@@ -2,9 +2,10 @@ import Project from "./Project";
 import projects from "../assets/projects";
 import { useState } from "react";
 import ProjectModal from "./ProjectModal";
+import type { ProjectType } from "../assets/projects";
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectType | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   function closeModal() {

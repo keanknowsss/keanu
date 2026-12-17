@@ -151,7 +151,7 @@ function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
       //   Confirmation Toast
       //   alert("Message sent successfully! I'll get back to you soon.");
-    } catch (error) {
+    } catch {
       setErrors({ submit: "Failed to send message. Please try again." });
       setShowConfirmation(false);
     } finally {

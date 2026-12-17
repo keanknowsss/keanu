@@ -2,6 +2,7 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/re
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Keyboard, Navigation, Pagination } from "swiper/modules";
 import { FaXmark } from "react-icons/fa6";
+import type { Swiper as SwiperType } from "swiper";
 import type { ProjectType } from "../assets/projects";
 
 import "swiper/swiper-bundle.css";
@@ -13,10 +14,10 @@ function ProjectModal({
   selectedProject,
 }: {
   isModalOpen: boolean;
-  closeModal: any;
+  closeModal: () => void;
   selectedProject: ProjectType | null;
 }) {
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
 
   // Global keyboard navigation
   useEffect(() => {

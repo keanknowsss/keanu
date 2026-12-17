@@ -7,8 +7,8 @@ function Project({
   setSelectedProject,
 }: {
   project: ProjectType;
-  setIsModalOpen: any;
-  setSelectedProject: any;
+  setIsModalOpen: (isOpen: boolean) => void;
+  setSelectedProject: (project: ProjectType) => void;
 }) {
   function openModal() {
     setIsModalOpen(true);
