@@ -1,11 +1,11 @@
 const Footer = () => {
   return (
-    <section id="footer">
+    <footer id="footer">
       <div className="footer-content">
         <p>Always on the move 🏃🏼‍➡️</p>
-        <p>Copyright &copy; 2025 Keanu</p>
+        <p>Copyright &copy; {new Date().getFullYear()} Keanu Dwight Solomon</p>
       </div>
-    </section>
+    </footer>
   );
 };
 export default Footer;

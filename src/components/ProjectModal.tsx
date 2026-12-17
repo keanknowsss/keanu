@@ -2,11 +2,9 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/re
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Keyboard, Navigation, Pagination } from "swiper/modules";
 import { FaXmark } from "react-icons/fa6";
-import type { Swiper as SwiperType } from "swiper";
 import type { ProjectType } from "../assets/projects";
 
 import "swiper/swiper-bundle.css";
-import { useEffect, useRef } from "react";
 
 function ProjectModal({
   isModalOpen,
@@ -17,40 +15,6 @@ function ProjectModal({
   closeModal: () => void;
   selectedProject: ProjectType | null;
 }) {
-  const swiperRef = useRef<SwiperType | null>(null);
-
-  // Global keyboard navigation
-  useEffect(() => {
-    if (!isModalOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!swiperRef.current) return;
-
-      switch (e.key) {
-        case "ArrowLeft":
-          e.preventDefault();
-          swiperRef.current.slidePrev();
-          break;
-        case "ArrowRight":
-          e.preventDefault();
-          swiperRef.current.slideNext();
-          break;
-        case "Escape":
-          e.preventDefault();
-          closeModal();
-          break;
-      }
-    };
-
-    // Add event listener to document
-    document.addEventListener("keydown", handleKeyDown);
-
-    // Cleanup function to remove event listener
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isModalOpen, closeModal]);
-
   return (
     <Dialog open={isModalOpen} onClose={closeModal} className="relative z-50">
       {/* Backdrop */}
@@ -63,12 +27,12 @@ function ProjectModal({
       <div className="fixed inset-0 flex w-screen items-center justify-center p-4">
         <DialogPanel
           transition
-          className="w-full max-w-6xl h-[80vh] bg-white rounded-lg shadow-xl duration-300 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 overflow-hidden flex"
+          className="w-full max-w-6xl h-[90vh] md:h-[80vh] bg-white rounded-lg shadow-xl duration-300 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 overflow-hidden flex flex-col md:flex-row"
         >
           {selectedProject && (
             <>
               {/* CAROUSEL */}
-              <div className="w-1/2 bg-gray-50 flex flex-col relative overflow-hidden">
+              <div className="w-full md:w-1/2 h-56 max-h-[40vh] md:max-h-none md:h-auto shrink-0 bg-gray-50 flex flex-col relative overflow-hidden">
                 <div className="flex-1 relative h-full">
                   <Swiper
                     modules={[Navigation, Pagination, Keyboard]}
@@ -77,10 +41,6 @@ function ProjectModal({
                     spaceBetween={20}
                     slidesPerView={1}
                     loop
-                    autoplay={{
-                      delay: 3000,
-                      disableOnInteraction: false,
-                    }}
                     keyboard={{
                         enabled: true,
                         onlyInViewport: false
@@ -94,7 +54,7 @@ function ProjectModal({
                     }}
                   >
                     {selectedProject?.carouselImages.map((image, index) => (
-                      <SwiperSlide>
+                      <SwiperSlide key={image}>
                         <div className="h-full w-full bg-gray-100 flex items-center justify-center">
                           <img
                             src={image}
@@ -111,9 +71,9 @@ function ProjectModal({
               </div>
 
               {/* RIGHT SECTION - Header + Content */}
-              <div className="w-1/2 flex flex-col">
+              <div className="w-full md:w-1/2 flex-1 min-h-0 flex flex-col">
                 {/* MODAL HEADER */}
-                <div className="flex items-center justify-between p-6 border-b border-gray-200 shrink-0">
+                <div className="flex items-center justify-between p-4 md:p-6 border-b border-gray-200 shrink-0">
                   <div className="flex items-center gap-4 min-w-0 flex-1">
                     <DialogTitle className="text-2xl font-bold text-gray-900 truncate">
                       {selectedProject.title}
@@ -129,15 +89,17 @@ function ProjectModal({
                     </span>
                   </div>
                   <button
+                    type="button"
                     onClick={closeModal}
+                    aria-label="Close project details"
                     className="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer flex-shrink-0 ml-4"
                   >
-                    <FaXmark />
+                    <FaXmark aria-hidden="true" />
                   </button>
                 </div>
 
                 {/* SCROLLABLE MODAL CONTENT */}
-                <div className="flex-1 p-6 overflow-y-auto">
+                <div className="flex-1 p-4 md:p-6 overflow-y-auto">
                   <div className="space-y-6">
                     {/* Description */}
                     <div>

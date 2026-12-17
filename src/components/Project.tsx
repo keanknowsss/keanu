@@ -42,9 +42,13 @@ function Project({
         </ul>
       </div>
       <div className="view-btn-container">
-        <label htmlFor={`view-project-${project.id}`}>View Details</label>
-        <button id={`view-project-${project.id}`} onClick={() => openModal()}>
-          <FaArrowUpRightFromSquare />
+        <button type="button" className="view-btn" onClick={() => openModal()}>
+          <span className="view-btn-label">
+            View Details<span className="sr-only"> for {project.title}</span>
+          </span>
+          <span className="view-btn-icon" aria-hidden="true">
+            <FaArrowUpRightFromSquare />
+          </span>
         </button>
       </div>
     </>
