@@ -3,6 +3,7 @@ import { faEnvelope, faCloudArrowDown } from "@fortawesome/free-solid-svg-icons"
 import { useState } from "react";
 import ContactModal from "./ContactModal";
 import toast from "react-hot-toast";
+import { CONTACT_FORM_ENABLED } from "../config/api";
 
 function Introduction() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -89,12 +90,14 @@ function Introduction() {
               <p className="quote">I like my coffee, like how I like my IDE, Dark.</p>
             </div>
             <div className="flex gap-4 mt-4">
-              <div>
-                <button className="email-btn" onClick={openContactModal}>
-                  <FontAwesomeIcon icon={faEnvelope} />
-                  Get in Touch
-                </button>
-              </div>
+              {CONTACT_FORM_ENABLED && (
+                <div>
+                  <button className="email-btn" onClick={openContactModal}>
+                    <FontAwesomeIcon icon={faEnvelope} />
+                    Get in Touch
+                  </button>
+                </div>
+              )}
               <div>
                 <button
                   className="download-cv-btn"
@@ -119,7 +122,9 @@ function Introduction() {
       </header>
 
       {/* CONTACT MODAL */}
-      <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
+      {CONTACT_FORM_ENABLED && (
+        <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
+      )}
     </>
   );
 }

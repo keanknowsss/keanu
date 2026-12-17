@@ -1,3 +1,7 @@
+// Contact form is turned off while its backend API is offline.
+// Set to true to bring back the "Get in Touch" button and form.
+export const CONTACT_FORM_ENABLED = false;
+
 const API_CONFIG = {
   baseURL: import.meta.env.VITE_API_BASE_URL,
   endpoints: {
