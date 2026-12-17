@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal portfolio site (live at https://dev.theinventr.com): a single-page React 19 + TypeScript app built with Vite 7 and Tailwind CSS v4. No router, no backend in this repo, no test suite.
+Personal portfolio site (live at https://theinventor.vercel.app): a single-page React 19 + TypeScript app built with Vite 7 and Tailwind CSS v4. No router, no backend in this repo, no test suite.
 
 ## Commands
 

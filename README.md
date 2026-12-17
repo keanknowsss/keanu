@@ -7,7 +7,7 @@ Feel free to explore the code, check out the live site, and connect with me thro
 ---
 
 ## 🌐 Live Preview
-👉 [Visit My Portfolio](https://dev.theinventr.com)
+👉 [Visit My Portfolio](https://theinventor.vercel.app)
 
 ---
 
