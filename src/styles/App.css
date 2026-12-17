@@ -412,6 +412,34 @@ header .quote {
   width: 16px;
 }
 
+#connect .contacts .contact-link,
+#connect .contacts .copy-btn {
+  @apply cursor-pointer;
+}
+
+#connect .contacts .contact-link {
+  transition: color 0.2s ease;
+}
+
+#connect .contacts a.contact-link,
+#connect .contacts button.contact-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#connect .contacts .contact-link:hover,
+#connect .contacts .copy-btn:hover {
+  @apply text-secondary;
+}
+
+#connect .contacts .copy-btn {
+  opacity: 0.8;
+}
+
+#connect .contacts .copy-btn:hover {
+  opacity: 1;
+}
+
 #connect .contacts p.icon {
   padding: 8px;
   border-radius: 50%;

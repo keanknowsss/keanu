@@ -3,6 +3,7 @@ import { faEnvelope, faCloudArrowDown, faEye } from "@fortawesome/free-solid-svg
 import { useState } from "react";
 import ContactModal from "./ContactModal";
 import { CONTACT_FORM_ENABLED } from "../config/api";
+import { EMAIL_HREF } from "../config/contact";
 
 const heroImageProps = {
   src: "/goat.webp",
@@ -58,14 +59,19 @@ function Introduction() {
               <p className="quote">I like my coffee, like how I like my IDE, Dark.</p>
             </div>
             <div className="flex flex-wrap gap-4 mt-4">
-              {CONTACT_FORM_ENABLED && (
-                <div>
+              <div>
+                {CONTACT_FORM_ENABLED ? (
                   <button className="email-btn" onClick={openContactModal}>
                     <FontAwesomeIcon icon={faEnvelope} />
                     Get in Touch
                   </button>
-                </div>
-              )}
+                ) : (
+                  <a className="email-btn" href={EMAIL_HREF}>
+                    <FontAwesomeIcon icon={faEnvelope} />
+                    Get in Touch
+                  </a>
+                )}
+              </div>
               <div>
                 <a
                   href={CV_URL}

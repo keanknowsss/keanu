@@ -1,4 +1,15 @@
-import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin, FaPhone, FaStrava } from "react-icons/fa6";
+import {
+  FaCopy,
+  FaEnvelope,
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaPhone,
+  FaStrava,
+} from "react-icons/fa6";
+import { copyToClipboard } from "../utils/copyToClipboard";
+import { EMAIL, EMAIL_HREF, PHONE } from "../config/contact";
+
 
 const Connect = () => {
   return (
@@ -12,6 +23,7 @@ const Connect = () => {
           <li>
             <a
               href="https://www.linkedin.com/in/keanu-dwight-solomon/"
+              aria-label="LinkedIn"
               className="cursor-pointer"
               target="_blank"
               rel="noreferrer noopener"
@@ -22,6 +34,7 @@ const Connect = () => {
           <li>
             <a
               href="https://github.com/keanknowsss/"
+              aria-label="GitHub"
               className="cursor-pointer"
               target="_blank"
               rel="noreferrer noopener"
@@ -32,6 +45,7 @@ const Connect = () => {
           <li>
             <a
               href="https://www.instagram.com/keanknows_/"
+              aria-label="Instagram"
               className="cursor-pointer"
               target="_blank"
               rel="noreferrer noopener"
@@ -42,6 +56,7 @@ const Connect = () => {
           <li>
             <a
               href="https://www.strava.com/athletes/70472479"
+              aria-label="Strava"
               className="cursor-pointer"
               target="_blank"
               rel="noreferrer noopener"
@@ -55,13 +70,30 @@ const Connect = () => {
             <span className="icon">
               <FaEnvelope />
             </span>
-            solomonkeanudwight@gmail.com
+            <a href={EMAIL_HREF} className="contact-link">
+              {EMAIL}
+            </a>
+            <button
+              type="button"
+              className="copy-btn"
+              aria-label={`Copy email address ${EMAIL}`}
+              onClick={() => copyToClipboard(EMAIL, "Email address copied")}
+            >
+              <FaCopy />
+            </button>
           </p>
           <p>
             <span className="icon">
               <FaPhone />
             </span>
-            0927 141 8624
+            <button
+              type="button"
+              className="contact-link"
+              aria-label={`Copy phone number ${PHONE}`}
+              onClick={() => copyToClipboard(PHONE, "Phone number copied")}
+            >
+              {PHONE}
+            </button>
           </p>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { FaCircleCheck, FaPaperPlane, FaXmark } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { getContactEndpoint } from "../config/api";
+import { EMAIL } from "../config/contact";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -296,7 +297,7 @@ function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-3">
                       <div>
                         <span className="text-sm font-medium text-gray-500">To:</span>
-                        <p className="text-sm text-gray-900">solomonkeanudwight@gmail.com</p>
+                        <p className="text-sm text-gray-900">{EMAIL}</p>
                       </div>
                       <div>
                         <span className="text-sm font-medium text-gray-500">From:</span>
