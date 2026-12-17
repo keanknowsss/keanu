@@ -100,6 +100,8 @@ function ProjectModal({
                             src={image}
                             className="max-h-full max-w-full object-contain"
                             alt={`${selectedProject?.title} ${index + 1}`}
+                            loading={index === 0 ? "eager" : "lazy"}
+                            decoding="async"
                           />
                         </div>
                       </SwiperSlide>
