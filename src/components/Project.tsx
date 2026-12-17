@@ -19,7 +19,15 @@ function Project({
     <>
       <div>
         <div className="img-container">
-          <img src={project.image} className="w-full h-full" alt={project.title} />
+          <img
+            src={project.image}
+            className="w-full h-full"
+            alt={project.title}
+            width={900}
+            height={754}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="mt-3 flex flex-col gap-2 ps-0.5">
           <h3 className="project-title">{project.title}</h3>

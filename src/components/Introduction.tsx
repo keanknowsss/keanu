@@ -5,6 +5,14 @@ import ContactModal from "./ContactModal";
 import toast from "react-hot-toast";
 import { CONTACT_FORM_ENABLED } from "../config/api";
 
+const heroImageProps = {
+  src: "/goat.webp",
+  width: 896,
+  height: 1207,
+  fetchPriority: "high",
+  decoding: "async",
+} as const;
+
 function Introduction() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -74,7 +82,7 @@ function Introduction() {
             </div>
             <div className="header-picture header-picture-secondary">
               <div>
-                <img alt="Keanu Dwight Solomon" src="/goat.png" />
+                <img alt="Keanu Dwight Solomon" {...heroImageProps} />
               </div>
             </div>
             <div className="flex flex-col gap-10 ms-2 text-content">
@@ -115,7 +123,7 @@ function Introduction() {
           </div>
           <div className="header-picture header-picture-main">
             <div>
-              <img src="/goat.png" alt="Keanu Dwight Solomon" />
+              <img alt="Keanu Dwight Solomon" {...heroImageProps} />
             </div>
           </div>
         </div>
