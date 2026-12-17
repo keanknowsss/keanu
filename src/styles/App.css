@@ -1,8 +1,122 @@
 @import 'tailwindcss';
 @import './theme.css';
 
-/* 
-  HERO: 
+/*
+  GLOBAL: smooth scrolling, anchor offsets, focus rings, skip link
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:root {
+  --nav-height: 4rem;
+}
+
+#main-content,
+section[id],
+footer[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring-color, var(--color-secondary-dark));
+  outline-offset: 2px;
+}
+
+/* dark surfaces need the lighter ring */
+header,
+#connect,
+#footer,
+.site-nav {
+  --focus-ring-color: var(--color-secondary);
+}
+
+.skip-link {
+  @apply bg-white text-primary-darkest font-inter font-semibold rounded-md;
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100000;
+  padding: 0.6rem 1rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* STICKY NAV */
+.site-nav {
+  @apply bg-primary-darkest text-white font-poppins;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--nav-height);
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.site-nav-inner {
+  @apply flex items-center justify-between gap-4 m-auto h-full;
+  padding-inline: 1rem;
+  max-width: 2300px;
+}
+
+.site-nav-brand {
+  @apply font-bold uppercase whitespace-nowrap shrink-0;
+  letter-spacing: 0.04em;
+}
+
+.site-nav-links {
+  @apply flex items-center gap-3 whitespace-nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 0.9rem;
+}
+
+.site-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav-links a {
+  @apply font-medium rounded-sm;
+  display: block;
+  padding: 0.5rem 0.25rem;
+}
+
+.site-nav-links a:hover {
+  @apply text-secondary;
+}
+
+.site-nav-links .site-nav-cta {
+  @apply bg-secondary text-primary-darkest font-semibold rounded-full;
+  padding: 0.4rem 1rem;
+}
+
+.site-nav-links .site-nav-cta:hover {
+  @apply text-primary-darkest bg-white;
+}
+
+@media (min-width: 640px) {
+  .site-nav-inner {
+    padding-inline: 2rem;
+  }
+
+  .site-nav-links {
+    @apply gap-8;
+    overflow: visible;
+    font-size: 1rem;
+  }
+}
+
+/*
+  HERO:
 */
 body {
   font-family: "Poppins", sans-serif;
@@ -279,14 +393,18 @@ header .quote {
   align-self: flex-end;
 }
 
-.projects-list .view-btn-container label {
-  @apply font-poppins font-medium text-primary cursor-pointer;
+.projects-list .view-btn {
+  @apply flex gap-3 items-center cursor-pointer rounded-full;
+}
+
+.projects-list .view-btn-label {
+  @apply font-poppins font-medium text-primary;
   font-size: 1rem;
   line-height: 1rem;
 }
 
-.projects-list .view-btn-container button {
-  @apply bg-white rounded-full cursor-pointer my-1;
+.projects-list .view-btn-icon {
+  @apply bg-white rounded-full my-1;
   padding: 8px;
   transition: all 0.1s ease-in-out;
   border: 1px solid var(--color-primary-dark);
@@ -295,7 +413,7 @@ header .quote {
   -moz-box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.49);
 }
 
-.projects-list .view-btn-container button:hover {
+.projects-list .view-btn:hover .view-btn-icon {
   @apply bg-secondary;
   box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.49);
   -webkit-box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.49);
@@ -395,7 +513,7 @@ header .quote {
 
 .project-carousel .swiper-button-next,
 .project-carousel .swiper-button-prev {
-  color: #3b82f6 !important;
+  color: var(--color-primary) !important;
   font-weight: bold;
 }
 
@@ -405,11 +523,13 @@ header .quote {
 }
 
 .project-carousel .swiper-pagination-bullet {
-  background-color: #d1d5db;
+  background-color: var(--color-primary);
+  opacity: 0.35;
 }
 
 .project-carousel .swiper-pagination-bullet-active {
-  background-color: #3b82f6;
+  background-color: var(--color-primary);
+  opacity: 1;
 }
 
 .project-carousel .swiper-button-disabled {
