@@ -418,6 +418,7 @@ header .quote {
 }
 
 #connect .contacts .contact-link {
+  min-width: 0;
   transition: color 0.2s ease;
 }
 

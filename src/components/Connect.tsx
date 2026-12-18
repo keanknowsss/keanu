@@ -8,7 +8,7 @@ import {
   FaStrava,
 } from "react-icons/fa6";
 import { copyToClipboard } from "../utils/copyToClipboard";
-import { EMAIL, EMAIL_HREF, PHONE } from "../config/contact";
+import { EMAIL, EMAIL_DOMAIN, EMAIL_HREF, EMAIL_USER, PHONE } from "../config/contact";
 
 
 const Connect = () => {
@@ -71,7 +71,8 @@ const Connect = () => {
               <FaEnvelope />
             </span>
             <a href={EMAIL_HREF} className="contact-link">
-              {EMAIL}
+              {EMAIL_USER}@<wbr />
+              {EMAIL_DOMAIN}
             </a>
             <button
               type="button"
