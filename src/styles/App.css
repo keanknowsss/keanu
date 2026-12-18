@@ -24,6 +24,13 @@ header .header-content {
 
 .header-details {
   @apply flex flex-col gap-10 h-full;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.header-details > div {
+  max-width: 100%;
+  min-width: 0;
 }
 
 .header-picture {
@@ -74,6 +81,7 @@ header .name {
 
 header .roles {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-left: 5px;
 }
@@ -333,6 +341,11 @@ header .quote {
   @apply flex flex-col gap-12 w-full items-center;
 }
 
+#connect .connect-content > div {
+  max-width: 100%;
+  min-width: 0;
+}
+
 #connect .description {
   @apply font-inter font-extrabold text-center uppercase text-secondary;
   font-size: 4.5em;
@@ -546,12 +559,12 @@ header .text-content {
   }
 
   header .name {
-    font-size: 5rem;
+    font-size: min(5rem, 21vw);
     line-height: 4rem;
   }
 
   .header-picture div {
-    width: 360px;
+    width: min(360px, calc(100vw - 2.5rem));
     padding: 10px;
   }
 
@@ -583,6 +596,11 @@ header .text-content {
 
   #skills .skills-list li {
     max-width: unset;
+  }
+
+  #connect .description {
+    font-size: 3rem;
+    line-height: 3rem;
   }
 
   #connect .links {
