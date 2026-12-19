@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faCloudArrowDown, faEye } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faEye } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 import ContactModal from "./ContactModal";
 import { CONTACT_FORM_ENABLED } from "../config/api";
@@ -13,8 +13,7 @@ const heroImageProps = {
   decoding: "async",
 } as const;
 
-const CV_FILENAME = "Keanu_Dwight_CV.pdf";
-const CV_URL = `/${CV_FILENAME}`;
+const CV_URL = "/Keanu_Dwight_CV.pdf";
 
 function Introduction() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -71,16 +70,6 @@ function Introduction() {
                     Get in Touch
                   </a>
                 )}
-              </div>
-              <div>
-                <a
-                  href={CV_URL}
-                  download={CV_FILENAME}
-                  className="download-cv-btn"
-                >
-                  <FontAwesomeIcon icon={faCloudArrowDown} />
-                  Download CV
-                </a>
               </div>
               <div>
                 <a
