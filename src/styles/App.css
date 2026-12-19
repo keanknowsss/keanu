@@ -2,22 +2,12 @@
 @import './theme.css';
 
 /*
-  GLOBAL: smooth scrolling, anchor offsets, focus rings, skip link
+  GLOBAL: smooth scrolling, focus rings, skip link
 */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-}
-
-:root {
-  --nav-height: 4rem;
-}
-
-#main-content,
-section[id],
-footer[id] {
-  scroll-margin-top: var(--nav-height);
 }
 
 #main-content:focus {
@@ -32,8 +22,7 @@ footer[id] {
 /* dark surfaces need the lighter ring */
 header,
 #connect,
-#footer,
-.site-nav {
+#footer {
   --focus-ring-color: var(--color-secondary);
 }
 
@@ -49,71 +38,6 @@ header,
 
 .skip-link:focus {
   transform: none;
-}
-
-/* STICKY NAV */
-.site-nav {
-  @apply bg-primary-darkest text-white font-poppins;
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  height: var(--nav-height);
-  border-bottom: 1px solid var(--color-primary);
-}
-
-.site-nav-inner {
-  @apply flex items-center justify-between gap-4 m-auto h-full;
-  padding-inline: 1rem;
-  max-width: 2300px;
-}
-
-.site-nav-brand {
-  @apply font-bold uppercase whitespace-nowrap shrink-0;
-  letter-spacing: 0.04em;
-}
-
-.site-nav-links {
-  @apply flex items-center gap-3 whitespace-nowrap;
-  position: relative;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  font-size: 0.9rem;
-}
-
-.site-nav-links::-webkit-scrollbar {
-  display: none;
-}
-
-.site-nav-links a {
-  @apply font-medium rounded-sm;
-  display: block;
-  padding: 0.5rem 0.25rem;
-}
-
-.site-nav-links a:hover {
-  @apply text-secondary;
-}
-
-.site-nav-links .site-nav-cta {
-  @apply bg-secondary text-primary-darkest font-semibold rounded-full;
-  padding: 0.4rem 1rem;
-}
-
-.site-nav-links .site-nav-cta:hover {
-  @apply text-primary-darkest bg-white;
-}
-
-@media (min-width: 640px) {
-  .site-nav-inner {
-    padding-inline: 2rem;
-  }
-
-  .site-nav-links {
-    @apply gap-8;
-    overflow: visible;
-    font-size: 1rem;
-  }
 }
 
 /*
