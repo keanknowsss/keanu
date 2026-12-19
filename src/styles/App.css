@@ -234,45 +234,30 @@ header .quote {
   width: 18px;
 }
 
-.download-cv-btn,
 .view-cv-btn {
   @apply flex items-center gap-3 cursor-pointer font-inter font-bold rounded-full text-white no-underline;
   padding: 15px 30px 15px 20px;
+  border: 3px solid var(--color-secondary);
   transition: all 0.2s ease;
 }
 
-.download-cv-btn {
-  border: 3px solid var(--color-secondary);
-}
-
-.view-cv-btn {
-  border: 3px solid white;
-}
-
-.download-cv-btn svg,
 .view-cv-btn svg {
-  @apply bg-white text-primary-dark rounded-full;
+  @apply bg-secondary text-white rounded-full;
   padding: 10px;
   height: 18px;
   width: 18px;
   transition: all 0.1s ease;
 }
 
-.download-cv-btn:hover {
+.view-cv-btn:hover {
   @apply bg-secondary text-primary-dark;
 }
 
-.download-cv-btn:hover svg,
 .view-cv-btn:hover svg {
   @apply bg-primary-dark text-white;
 }
 
-.view-cv-btn:hover {
-  @apply bg-white text-primary-dark;
-}
-
 .email-btn:focus-visible,
-.download-cv-btn:focus-visible,
 .view-cv-btn:focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 4px;
@@ -723,7 +708,6 @@ header .text-content {
   }
 
   .email-btn,
-  .download-cv-btn,
   .view-cv-btn {
     gap: 6px;
     padding: 10px 25px 10px 15px;
